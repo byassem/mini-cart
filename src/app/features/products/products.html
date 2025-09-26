@@ -1,0 +1,10 @@
+<h2>Produits (Panier: {{ cart.count() }} / Total: {{ cart.total() }} €)</h2>
+<ul>
+  @for(p of products; track p;) {
+
+  <li>
+    {{ p.title }} — {{ p.price }} €
+    <button (click)="onAdd(p)">Ajouter</button>
+  </li>
+  }
+</ul>

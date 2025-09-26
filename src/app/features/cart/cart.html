@@ -1,0 +1,9 @@
+<h2>Panier ({{ cart.count() }} items)</h2>
+<ul>
+  <li *ngFor="let i of cart.getItems()()">
+    {{ i.title }} x{{ i.quantity }} — {{ i.price * i.quantity }} €
+    <button (click)="cart.remove(i.id)">Supprimer</button>
+  </li>
+</ul>
+<p>Total: {{ cart.total() }} €</p>
+<button (click)="cart.clear()">Vider</button>
